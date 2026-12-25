@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoof Check</title>
+<meta name="description" content="Checks whether a company tells inboxes to block email that fakes its name.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/spoof-check/">
+<meta property="og:type" content="website"><meta property="og:title" content="Spoof Check"><meta property="og:description" content="Checks whether a company tells inboxes to block email that fakes its name."><meta property="og:url" content="https://rbbtz.github.io/spoof-check/"><meta property="og:image" content="https://rbbtz.github.io/spoof-check/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23437742'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+<div class="stage">
+<header class="bar"><p>Spoof Check</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline" aria-live="polite"></h1><p class="lede" id="lede">Anyone can type your address into the From line. A public rule called DMARC tells inboxes what to do with the fakes. Many companies never finish setting it.</p>
+<form id="form" class="ask"><label class="sr" for="domain">Company domain</label><input class="field" id="domain" placeholder="yourcompany.com" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url"><button class="btn full">Send a pretend fake</button></form><p class="tiny">This reads public DNS records. No email is sent.</p><figure class="post"><svg id="post" role="img"></svg></figure><p id="say" role="status"></p>
+</section>
+</div>
+<section class="panel result" id="result" hidden></section>
+<section class="panel survey"><div><h2 id="surveyhead"></h2><p id="surveysay"></p></div><div class="dots" id="dots" role="img"></div></section><section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>It looks up three public records: who may send for the domain, what to do with fakes and where mail arrives.</li><li>Inboxes compare a message with those records. The rule decides what happens when it fails.</li><li>The next step it suggests is always one notch stricter than today.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>Whether one inbox follows the rule. Gmail, Outlook and Yahoo do. Some small ones do not.</li><li>Whether your real senders all pass. Read the reports before you turn on blocking.</li><li>Anything about lookalike names, such as a zero in place of an O.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li>Live DNS answers from <a href="https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/">Cloudflare</a>, with Google as the spare.</li><li>The survey uses the <a href="https://tranco-list.eu">Tranco</a> list of popular domains. Only totals are kept.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/spoof-check">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All thirty projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

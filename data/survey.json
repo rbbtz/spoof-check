@@ -1,0 +1,12 @@
+{
+ "read": "2026-12-24",
+ "asked": 1000,
+ "failed": 54,
+ "mail": 647,
+ "quarantine": 158,
+ "reject": 321,
+ "open": 74,
+ "watching": 86,
+ "partly": 8,
+ "noSpf": 46
+}
